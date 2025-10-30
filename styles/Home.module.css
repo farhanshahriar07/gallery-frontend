@@ -1,0 +1,152 @@
+/* styles/Home.module.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: #1a1a1a;
+}
+
+.welcomeMessage {
+  font-size: 1.1rem;
+  color: #555;
+  margin: 0;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btnPrimary {
+  background-color: #0070f3;
+  color: white;
+}
+.btnPrimary:hover {
+  background-color: #005bb5;
+}
+
+.btnSecondary {
+  background-color: #eAEAEA;
+  color: #333;
+}
+.btnSecondary:hover {
+  background-color: #d1d1d1;
+}
+
+.uploadSection {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2.5rem;
+}
+
+.uploadSection h2 {
+  margin-top: 0;
+}
+
+.uploadForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.fileInput {
+  flex-grow: 1;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 200px;
+}
+
+.gallery {
+  display: grid;
+  /* Responsive grid: 1 col on small, up to 4 on large */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.photoCard {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  aspect-ratio: 1 / 1; /* Makes the cards square */
+}
+
+.photoCard:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.photoCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image covers the square */
+  display: block;
+}
+
+/* A cool overlay effect on hover */
+.photoCard::after {
+  content: '🔍 View';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photoCard:hover::after {
+  opacity: 1;
+}
+
+.loading, .emptyState {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #777;
+  padding: 3rem;
+  grid-column: 1 / -1; /* Make it span all columns */
+}

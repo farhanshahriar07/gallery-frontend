@@ -1,0 +1,91 @@
+/* styles/ImageModal.module.css */
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+/* Styles */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+  padding: 1rem; /* Add padding for small screens */
+}
+
+.modalContent {
+  position: relative;
+  background-color: white;
+  border-radius: 8px;
+  max-width: 90vw;
+  max-height: 90vh;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: zoomIn 0.3s ease;
+  padding: 1rem; /* Add padding inside */
+  display: flex;
+  flex-direction: column;
+}
+
+.fullImage {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 100px); /* Adjust height to leave space for button */
+  border-radius: 4px;
+  object-fit: contain; /* Show full image without cropping */
+}
+
+.closeButton {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.closeButton:hover {
+  transform: scale(1.1);
+  background-color: #f4f4f4;
+}
+
+.downloadButton {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #28a745;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.downloadButton:hover {
+  background-color: #218838;
+}
